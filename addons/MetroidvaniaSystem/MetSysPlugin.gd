@@ -81,6 +81,9 @@ func _enter_tree() -> void:
 	get_singleton().settings.theme_changed.connect(func(): prev_theme_state.clear())
 
 func _exit_tree() -> void:
+	if EditorInterface.is_exiting():
+		return
+	
 	var editor_translation := TranslationServer.get_or_add_domain(&"godot.editor")
 	for translation in translation_list:
 		editor_translation.remove_translation(translation)
