@@ -414,3 +414,7 @@ func get_current_room_name() -> String:
 ## @deprecated: Map root folder no longer exists, so this method just changes scene UID to path.
 func get_full_room_path(room_name: String) -> String:
 	return ResourceUID.uid_to_path(room_name)
+
+## Returns [code]true[/code] if the extension with the specified [param key] is enabled. Enable extensions in the Manage tab of the MetSys database.
+func is_extension_enabled(key: StringName) -> bool:
+	return key in settings._enabled_extensions

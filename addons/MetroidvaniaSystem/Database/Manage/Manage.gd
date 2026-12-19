@@ -7,6 +7,7 @@ func _notification(what: int) -> void:
 	
 	if what == NOTIFICATION_THEME_CHANGED:
 		%ValidationPanel.add_theme_stylebox_override(&"panel", get_theme_stylebox(&"panel", &"TreeSecondary"))
+		%ExtensionPanel.add_theme_stylebox_override(&"panel", get_theme_stylebox(&"panel", &"TreeSecondary"))
 
 func edit_settings_pressed():
 	EditorInterface.edit_resource(MetSys.settings)

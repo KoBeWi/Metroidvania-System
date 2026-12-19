@@ -2,18 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bygspb8mbbsgw" path="res://addons/MetroidvaniaSystem/Database/Manage/Manage.gd" id="1_dwgkh"]
 [ext_resource type="Script" uid="uid://dr3xoib02wmf1" path="res://addons/MetroidvaniaSystem/Database/Manage/Validation.gd" id="2_0llw0"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6lvlf"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 5.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[ext_resource type="Script" uid="uid://cg855ryii7wmk" path="res://addons/MetroidvaniaSystem/Database/Manage/ExtensionManager.gd" id="3_0llw0"]
 
 [node name="Manage" type="MarginContainer" unique_id=2009462458]
 anchors_preset = 15
@@ -102,7 +91,6 @@ text = "Validate Map Theme"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_6lvlf")
 script = ExtResource("2_0llw0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/ValidationPanel" unique_id=1619616762]
@@ -129,15 +117,23 @@ size_flags_horizontal = 4
 text = "Close"
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer" unique_id=200080388]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
+script = ExtResource("3_0llw0")
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=329154114]
 layout_mode = 2
 theme_type_variation = &"HeaderSmall"
 text = "Extensions"
 horizontal_alignment = 1
+
+[node name="ExtensionPanel" type="PanelContainer" parent="HBoxContainer/VBoxContainer3" unique_id=794940593]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ExtensionList" type="VBoxContainer" parent="HBoxContainer/VBoxContainer3/ExtensionPanel" unique_id=859794852]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="FileDialog" type="EditorFileDialog" parent="." unique_id=1312473055]
 size = Vector2i(483, 175)
