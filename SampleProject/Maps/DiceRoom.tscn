@@ -129,7 +129,8 @@ func generate_map():
 		# - Prefix that allows to recognize the generated map (see Game.gd).
 		# - Unique map ID.
 		# - Config values that will be applied to the instance.
-		var fake_path := \"/\".join([\"GEN\", new_generated_maps.size(), grid[pos], pos == collectible_pos])
+		# - Scene name (for FogOfMystery).
+		var fake_path := \"/\".join([\"GEN\", new_generated_maps.size(), grid[pos], pos == collectible_pos, \"Junction.tscn\"])
 		new_generated_maps.append(fake_path)
 		cell.set_assigned_scene(fake_path)
 	

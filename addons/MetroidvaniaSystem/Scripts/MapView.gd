@@ -74,6 +74,10 @@ func recreate_cache():
 	_custom_elements_cache.clear()
 	var shared_borders: bool = MetSys.settings.theme.use_shared_borders
 	
+	var element_manager: MetroidvaniaSystem.CustomElementManager = MetSys.settings.custom_elements
+	var use_overlays := element_manager._overlay.is_valid()
+	var checked_cells: Array[Vector3i]
+	
 	var prev_row: Array[CellView]
 	for y in size.y:
 		var current_row: Array[CellView]
@@ -94,11 +98,13 @@ func recreate_cache():
 					cell._top_cell = prev_row[x]
 				if x > 0 and y > 0:
 					cell._top_left_cell = prev_row[x - 1]
+			
+			if use_overlays and not coords in checked_cells and coords in MetSys.map_data.cells:
+				_assign_overlays(coords, checked_cells)
 		
 		prev_row = current_row
 	
 	var rect := Rect2i(begin, size)
-	var element_manager: MetroidvaniaSystem.CustomElementManager = MetSys.settings.custom_elements
 	var element_list: Dictionary = MetSys.map_data.custom_elements
 	
 	for coords in element_list:
@@ -130,6 +136,11 @@ func move(offset: Vector2i, new_layer := layer):
 	
 	var shared_borders: bool = MetSys.settings.theme.use_shared_borders
 	var new_cache: Dictionary[Vector3i, CellView]
+	
+	var element_manager: MetroidvaniaSystem.CustomElementManager = MetSys.settings.custom_elements
+	var use_overlays := element_manager._overlay.is_valid()
+	var checked_cells: Array[Vector3i]
+	
 	for y in size.y:
 		for x in size.x:
 			var coords := Vector3i(begin.x + x, begin.y + y, layer)
@@ -157,15 +168,21 @@ func move(offset: Vector2i, new_layer := layer):
 					cell._top_left_cell = new_cache[coords + Vector3i(-1, -1, 0)]
 				else:
 					cell._top_left_cell = null
+			
+			if use_overlays and not coords in checked_cells:
+				_assign_overlays(coords, checked_cells)
 	
 	var rect := Rect2i(_begin, size)
-	var element_manager: MetroidvaniaSystem.CustomElementManager = MetSys.settings.custom_elements
 	var element_list: Dictionary[Vector3i, CustomElement] = MetSys.map_data.custom_elements
 	
 	var element_offset: Vector2 = Vector2(offset) * MetSys.CELL_SIZE
 	for coords in _custom_elements_cache.keys():
 		var element: CustomElementInstance = _custom_elements_cache[coords]
-		var element_rect := Rect2i(coords.x, coords.y, element.base_element.size.x, element.base_element.size.y)
+		var element_rect: Rect2i
+		if element.base_element:
+			element_rect = Rect2i(coords.x, coords.y, element.base_element.size.x, element.base_element.size.y)
+		else:
+			element_rect = Rect2i(Vector2i(coords.x, coords.y), element.overlay_size)
 		
 		if element_rect.intersects(rect):
 			element.offset -= element_offset
@@ -197,11 +214,36 @@ func move(offset: Vector2i, new_layer := layer):
 func move_to(coords: Vector3i):
 	move(Vector2i(coords.x, coords.y) - _begin, coords.z)
 
+func _assign_overlays(coords: Vector3i, checked_cells: Array[Vector3i]):
+	var room_cells: Array[Vector3i] = MetSys.map_data.get_whole_room(coords)
+	
+	var minv := Vector2i.MAX
+	var maxv := Vector2i.MIN
+	
+	for room_coords in room_cells:
+		checked_cells.append(room_coords)
+		minv = minv.min(Vector2i(room_coords.x, room_coords.y))
+		maxv = maxv.max(Vector2i(room_coords.x, room_coords.y))
+	
+	var origin := Vector3i(minv.x, minv.y, layer)
+	if origin in _custom_elements_cache:
+		return
+	
+	_make_overlay_instance(origin, maxv - minv + Vector2i.ONE)
+
 func _make_custom_element_instance(coords: Vector3i, element: CustomElement) -> CustomElementInstance:
 	var element_instance := CustomElementInstance.new(_canvas_item)
 	element_instance.coords = coords
 	element_instance.offset = Vector2(-begin + Vector2i(coords.x, coords.y)) * MetSys.CELL_SIZE
 	element_instance.base_element = element
+	_custom_elements_cache[coords] = element_instance
+	return element_instance
+
+func _make_overlay_instance(coords: Vector3i, size: Vector2i) -> CustomElementInstance:
+	var element_instance := CustomElementInstance.new(_canvas_item)
+	element_instance.coords = coords
+	element_instance.offset = Vector2(-begin + Vector2i(coords.x, coords.y)) * MetSys.CELL_SIZE
+	element_instance.overlay_size = size
 	_custom_elements_cache[coords] = element_instance
 	return element_instance
 
@@ -298,7 +340,9 @@ class CustomElementInstance:
 	var canvas_item: RID
 	var coords: Vector3i
 	var offset: Vector2
+	
 	var base_element: CustomElement
+	var overlay_size: Vector2
 	
 	func _init(parent_item: RID) -> void:
 		canvas_item = RenderingServer.canvas_item_create()
@@ -313,6 +357,9 @@ class CustomElementInstance:
 	func update():
 		RenderingServer.canvas_item_clear(canvas_item)
 		
-		var size := base_element.size
-		var element_rect := Rect2i(coords.x, coords.y, size.x, size.y)
-		MetSys.settings.custom_elements.draw_element(canvas_item, coords, base_element.name, offset, Vector2(element_rect.size) * MetSys.CELL_SIZE, base_element.data)
+		if base_element:
+			var size := base_element.size
+			var element_rect := Rect2i(coords.x, coords.y, size.x, size.y)
+			MetSys.settings.custom_elements._draw_element(canvas_item, coords, base_element.name, offset, Vector2(element_rect.size) * MetSys.CELL_SIZE, base_element.data)
+		else:
+			MetSys.settings.custom_elements._draw_overlay(canvas_item, coords, offset, overlay_size * MetSys.CELL_SIZE)

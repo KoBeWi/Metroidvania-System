@@ -7,8 +7,13 @@ class_name MetroidvaniaSystem extends Node
 const DEFAULT_SYMBOL = -99
 enum { DISPLAY_CENTER = 1, DISPLAY_OUTLINE = 2, DISPLAY_BORDERS = 4, DISPLAY_SYMBOLS = 8 }
 
-const MetSysSettings = preload("res://addons/MetroidvaniaSystem/Scripts/Settings.gd")
-const MetSysSaveData = preload("res://addons/MetroidvaniaSystem/Scripts/SaveData.gd")
+const EXTENSION_DIRECTORY = "res://addons/MetroidvaniaSystem/Extensions"
+
+const MetSysSettings = preload("uid://orxlanqpgccv")
+const MetSysSaveData = preload("uid://dc4wjiu3hsj4n")
+const MetSysGame = preload("uid://bcitqhgcevmaq")
+const MetSysExtension = preload("uid://c5ekld7ywif6")
+
 const MapData = preload("res://addons/MetroidvaniaSystem/Scripts/MapData.gd")
 const CellView = preload("res://addons/MetroidvaniaSystem/Scripts/CellView.gd")
 const MapBuilder = preload("res://addons/MetroidvaniaSystem/Scripts/MapBuilder.gd")
@@ -23,6 +28,7 @@ enum { R, ## Right border.
 
 var settings: MetSysSettings
 var editor_plugin: Node
+var loaded_extensions: Array[MetSysExtension]
 
 ## The size of a map cell. Automatically set to the size of [member MapTheme.center_texture]. Read only.
 var CELL_SIZE: Vector2
@@ -79,6 +85,13 @@ func _enter_tree() -> void:
 	
 	if Engine.is_editor_hint():
 		return
+	
+	for dir in DirAccess.get_directories_at(EXTENSION_DIRECTORY):
+		var extension := MetSysExtension.load_from(EXTENSION_DIRECTORY.path_join(dir))
+		if not extension or not is_extension_enabled(extension._key):
+			continue
+		
+		loaded_extensions.append(extension)
 	
 	if settings.cache_group_reverse_lookup:
 		map_data.cache_groups()

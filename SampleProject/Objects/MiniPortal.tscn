@@ -5,6 +5,7 @@
 [sub_resource type="GDScript" id="GDScript_op7ae"]
 script/source = "# A portal object that transports to another room.
 extends Area2D
+
 # The target map after entering the portal.
 @export_file(\"room_link\") var target_map: String
 

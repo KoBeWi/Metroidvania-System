@@ -7,6 +7,8 @@ func _init() -> void:
 	register_element("elevator", draw_elevator)
 	# Some text that displays on the map.
 	register_element("label", draw_label)
+	# Room overlay displayer.
+	register_overlay(draw_overlay)
 
 func draw_elevator(canvas_item: RID, coords: Vector3i, pos: Vector2, size: Vector2, data: String):
 	# For elevator to display, both top and bottom cell must be discovered.
@@ -27,3 +29,7 @@ func draw_label(canvas_item: RID, coords: Vector3i, pos: Vector2, size: Vector2,
 	var font := ThemeDB.get_default_theme().default_font
 	font.draw_string(canvas_item,
 		pos + Vector2(-1, -0.5) * MetSys.CELL_SIZE, data, HORIZONTAL_ALIGNMENT_CENTER, MetSys.CELL_SIZE.x * 3)
+
+func draw_overlay(canvas_item: RID, coords: Vector3i, pos: Vector2, size: Vector2):
+	if FogOfMystery.is_active():
+		FogOfMystery.draw_overlay(canvas_item, coords, pos, size)

@@ -19,6 +19,12 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	# \"Store\" the button, i.e. remember its persistent state.
 	MetSys.store_object(self)
+	
+	if FogOfMystery.is_active():
+		# Hack to keep the room discovered.
+		FogOfMystery.singleton.discover_cache[\"LavaCorridorAfterwater.tscn\"] = FogOfMystery.singleton.discover_cache[\"LavaCorridor.tscn\"]
+		FogOfMystery.singleton.cache_overlays_from_discovers([\"LavaCorridorAfterwater.tscn\"])
+	
 	# The callback needs to be called manually when storing.
 	press()
 

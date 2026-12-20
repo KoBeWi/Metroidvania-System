@@ -32,6 +32,12 @@ var show_delta: bool
 # The offset for drawing delta vector, updated with map panning.
 var offset: Vector2i
 
+func _enter_tree() -> void:
+	if not is_node_ready() and MetSys.is_extension_enabled(&\"modern_map\"):
+		# Tweaks.
+		%DeltaLabel.hide()
+		%Minimap.area = Vector2i(1, 1)
+
 func _ready() -> void:
 	# Cellular size is total size divided by cell size.
 	SIZE = size / MetSys.CELL_SIZE
@@ -72,9 +78,10 @@ func _input(event: InputEvent) -> void:
 				else:
 					player.process_mode = Node.PROCESS_MODE_INHERIT
 			elif event.keycode == KEY_D:
-				# D toggles position tracking (delta vector).
-				show_delta = not show_delta
-				top_draw.queue_redraw()
+				if not MetSys.is_extension_enabled(&\"modern_map\"):
+					# D toggles position tracking (delta vector).
+					show_delta = not show_delta
+					top_draw.queue_redraw()
 			elif visible:
 				# Move with arrow keys.
 				var move_offset: Vector2i
@@ -211,7 +218,8 @@ offset_bottom = 23.0
 text = "0%"
 script = SubResource("GDScript_66suq")
 
-[node name="Label" type="Label" parent="UI/MapWindow" unique_id=380615903]
+[node name="DeltaLabel" type="Label" parent="UI/MapWindow" unique_id=380615903]
+unique_name_in_owner = true
 z_index = 5
 layout_mode = 1
 anchors_preset = 2

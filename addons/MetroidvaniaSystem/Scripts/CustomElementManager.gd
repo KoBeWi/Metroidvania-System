@@ -6,6 +6,7 @@
 extends RefCounted
 
 var _custom_elements: Dictionary[String, Callable]
+var _overlay: Callable
 
 ## Registers a new element. The [param name] will appear in the editor (capitalized) and [param draw_callback] will be used to draw your element. The callback is called automatically when the element needs to be drawn.
 ## [br][br]The callback signature is [code]method(canvas_item: RID, coords: Vector3i, pos: Vector2, size: Vector2, data: String)[/code]. [code]canvas_item[/code] is the [CanvasItem] that you should use to draw the elements, [code]coords[/code] are the coordinates of the origin point of the element, [code]pos[/code] is the position of the element's origin in pixels, [code]size[/code] is the size of the element's rectangle in pixels, [code]data[/code] is the data [String] that was assigned to the element.
@@ -22,6 +23,14 @@ var _custom_elements: Dictionary[String, Callable]
 func register_element(name: String, draw_callback: Callable):
 	_custom_elements[name.replace("/", "_")] = draw_callback
 
-func draw_element(canvas_item: RID, coords: Vector3i, name: String, pos: Vector2, size: Vector2, data: String):
+## Registers an overlay. Overlays are special custom elements that are automatically drawn over every room.
+## [br][br]The callback signature is [code]method(canvas_item: RID, coords: Vector3i, pos: Vector2, size: Vector2)[/code], where pos is the top-left corner of the room's bounding rectangle and size is the size of the room's bounding rectangle.
+func register_overlay(draw_callback: Callable):
+	_overlay = draw_callback
+
+func _draw_element(canvas_item: RID, coords: Vector3i, name: String, pos: Vector2, size: Vector2, data: String):
 	var callback: Callable = _custom_elements[name]
 	callback.call(canvas_item, coords, pos, size, data)
+
+func _draw_overlay(canvas_item: RID, coords: Vector3i, pos: Vector2, size: Vector2):
+	_overlay.call(canvas_item, coords, pos, size)

@@ -29,8 +29,12 @@ func add_module(module_name: String) -> MetSysModule:
 	modules.append(module)
 	return module
 
-func _physics_tick():
-	if is_inside_tree() and can_process():
+func initialize_extensions() -> void:
+	for extension in MetSys.loaded_extensions:
+		extension._initialize_game(self)
+
+func _physics_tick() -> void:
+	if can_process():
 		MetSys.set_player_position(player.position)
 
 ## Loads a map and adds as a child of this node. If a map already exists, it will be removed before the new one is loaded. This method is asynchronous, so you should call it with [code]await[/code] if you want to do something after the map is loaded. Alternatively, you can use [signal room_loaded].

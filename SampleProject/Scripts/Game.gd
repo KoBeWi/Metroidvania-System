@@ -3,7 +3,6 @@ extends "res://addons/MetroidvaniaSystem/Template/Scripts/MetSysGame.gd"
 class_name Game
 
 const SaveManager = preload("res://addons/MetroidvaniaSystem/Template/Scripts/SaveManager.gd")
-const SAVE_PATH = "user://example_save_data.sav"
 
 # The game starts in this map. Uses special annotation that enabled dedicated inspector plugin.
 @export_file("room_link") var starting_map: String
@@ -22,6 +21,8 @@ var events: Array[String]
 var custom_run: bool
 # See LoopScript.
 var loop: String
+# Save file.
+var save_path: String = "user://example_save_data.sav"
 
 func _ready() -> void:
 	# A trick for static object reference (before static vars were a thing).
@@ -32,15 +33,21 @@ func _ready() -> void:
 	# Assign player for MetSysGame.
 	set_player($Player)
 	
-	if FileAccess.file_exists(SAVE_PATH):
+	# Extension stuff.
+	initialize_extensions()
+	if MetSys.is_extension_enabled(&"modern_map"):
+		save_path = "user://modern_example_save_data.sav"
+	
+	if FileAccess.file_exists(save_path):
 		# If save data exists, load it using MetSys SaveManager.
 		var save_manager := SaveManager.new()
-		save_manager.load_from_text(SAVE_PATH)
+		save_manager.load_from_text(save_path)
 		# Assign loaded values.
 		collectibles = save_manager.get_value("collectible_count")
 		generated_rooms.assign(save_manager.get_value("generated_rooms"))
 		events.assign(save_manager.get_value("events"))
 		player.abilities.assign(save_manager.get_value("abilities"))
+		save_manager.retrieve_game(self)
 		
 		if not custom_run:
 			var loaded_starting_map: String = save_manager.get_value("current_room")
@@ -54,6 +61,8 @@ func _ready() -> void:
 	room_loaded.connect(init_room, CONNECT_DEFERRED)
 	# Load the starting room.
 	load_room(starting_map)
+	# Required to unblock Fog of Mystery.
+	MetSys.room_changed.emit(starting_map)
 	
 	# Find the save point and teleport the player to it, to start at the save point.
 	var start := map.get_node_or_null(^"SavePoint")
@@ -65,12 +74,20 @@ func _ready() -> void:
 	# You can enable alternate transition effect by using this module instead.
 	#add_module("ScrollingRoomTransitions.gd")
 	
-	# Reset position tracking (feature specific to this project).
-	await get_tree().physics_frame
-	reset_map_starting_coords.call_deferred()
+	if not MetSys.is_extension_enabled(&"modern_map"):
+		# Reset position tracking (feature specific to this project).
+		await get_tree().physics_frame
+		reset_map_starting_coords.call_deferred()
+
+		# Make sure minimap is at correct position (required for themes to work correctly).
+		%Minimap.set_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 8)
+
+# Overridden to handle FogOfMystery.
+func load_room(path: String):
+	if FogOfMystery.is_active():
+		FogOfMystery.singleton.pre_new_room(path)
 	
-	# Make sure minimap is at correct position (required for themes to work correctly).
-	%Minimap.set_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 8)
+	await super(path)
 
 # Debugging helper. Press F2 to quickly reload game.
 func _input(event: InputEvent) -> void:
@@ -93,12 +110,13 @@ static func get_singleton() -> Game:
 # Save game using MetSys SaveManager.
 func save_game():
 	var save_manager := SaveManager.new()
+	save_manager.store_game(self)
 	save_manager.set_value("collectible_count", collectibles)
 	save_manager.set_value("generated_rooms", generated_rooms)
 	save_manager.set_value("events", events)
 	save_manager.set_value("current_room", MetSys.get_current_room_id())
 	save_manager.set_value("abilities", player.abilities)
-	save_manager.save_as_text(SAVE_PATH)
+	save_manager.save_as_text(save_path)
 
 func reset_map_starting_coords():
 	$UI/MapWindow.reset_starting_coords()
