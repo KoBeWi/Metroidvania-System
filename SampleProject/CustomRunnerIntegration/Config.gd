@@ -1,9 +1,5 @@
 extends CustomRunner
 
-## The shortcut that will trigger the plugin.
-func _init() -> void:
-	SHORTCUT = KEY_F7
-
 ## If true, pressing the shortcut will invoke CustomRunner for that scene.
 func _can_play_scene(scene: Node) -> bool:
 	# Check if the current scene is a MetSys room scene.
