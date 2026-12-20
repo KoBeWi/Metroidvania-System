@@ -9,7 +9,7 @@ extends Control
 @onready var zoom_value_label: Label = %ZoomValue
 
 var view_drag: Vector4
-var map_offset := Vector2i(10, 10)
+var map_offset: Vector2i = Vector2i.MAX
 
 var current_layer: int
 var cursor_inside: bool
@@ -35,7 +35,6 @@ func _ready() -> void:
 	await get_tree().process_frame
 	
 	on_layer_changed(0)
-	update_map_position()
 	
 	MetSys.settings.theme_changed.connect(refresh)
 	MetSys.theme_modified.connect(refresh.unbind(1))
@@ -87,23 +86,29 @@ func _on_overlay_input(event: InputEvent) -> void:
 		var real_mouse := event.position * map.scale as Vector2
 		
 		if view_drag != Vector4():
+			var wrapped: bool
 			if event.position.x >= zoomed_overlay.x:
 				map_view_container.warp_mouse(Vector2(event.position.x - zoomed_overlay.x, real_mouse.y))
 				view_drag.x -= zoomed_overlay.x
+				wrapped = true
 			elif event.position.x < 0:
 				map_view_container.warp_mouse(Vector2(map_overlay.size.x + event.position.x, real_mouse.y))
 				view_drag.x += zoomed_overlay.x
+				wrapped = true
 			
 			if event.position.y >= zoomed_overlay.y:
 				map_view_container.warp_mouse(Vector2(real_mouse.x, event.position.y - zoomed_overlay.y))
 				view_drag.y -= zoomed_overlay.y
+				wrapped = true
 			elif event.position.y < 0:
 				map_view_container.warp_mouse(Vector2(real_mouse.x, map_overlay.size.y + event.position.y))
 				view_drag.y += zoomed_overlay.y
+				wrapped = true
 			
-			map_offset = Vector2(view_drag.z, view_drag.w) + (map_overlay.get_local_mouse_position() - Vector2(view_drag.x, view_drag.y)) / MetSys.CELL_SIZE
-			update_map_position()
-			map_overlay.queue_redraw()
+			if not wrapped:
+				map_offset = Vector2(view_drag.z, view_drag.w) + (map_overlay.get_local_mouse_position() - Vector2(view_drag.x, view_drag.y)) / MetSys.CELL_SIZE
+				update_map_position()
+				map_overlay.queue_redraw()
 		else:
 			map_overlay.queue_redraw()
 		
@@ -146,6 +151,12 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_THEME_CHANGED:
 		if map_overlay:
 			map_overlay.queue_redraw()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED:
+		if map_offset == Vector2i.MAX and is_visible_in_tree():
+			await get_tree().process_frame
+			await get_tree().process_frame
+			map_offset = map_overlay.size * 0.5 / MetSys.CELL_SIZE / map.scale
+			update_map_position()
 
 func _on_overlay_draw() -> void:
 	pass
