@@ -26,21 +26,27 @@ func _disable_plugin() -> void:
 	EditorInterface.set_plugin_enabled(EXTENSION_PATH, false)
 
 func _enter_tree() -> void:
+	set_message_translation(false)
+	
 	theme_scanner = Timer.new()
 	theme_scanner.wait_time = 0.6
 	add_child(theme_scanner)
 	theme_scanner.timeout.connect(check_theme)
 	
+	var domain := TranslationServer.get_or_add_domain(&"met.sys")
 	for file in DirAccess.get_files_at("res://addons/MetroidvaniaSystem/Translations"):
 		if file.get_extension() == "po":
-			translation_list.append(load("res://addons/MetroidvaniaSystem/Translations".path_join(file)))
+			var translation: Translation = load("res://addons/MetroidvaniaSystem/Translations".path_join(file))
+			translation_list.append(translation)
+			domain.add_translation(translation)
 	
 	await get_tree().process_frame
 	if not get_singleton():
 		if FileAccess.file_exists("user://MetSysFail"):
 			var dialog := ConfirmationDialog.new()
-			dialog.title = "Error!"
-			dialog.dialog_text = "MetSys restart failed, the singleton still can't be loaded. Make sure the \"MetroidvaniaSystem.gd\" script has no errors.\n\nCommon cause of errors are:\n- Using Godot version older than 4.2.\n- Name conflicts with one of the classes.\n\nThe plugin will be now disabled. Fix the errors and try again."
+			dialog.set_translation_domain(&"met.sys")
+			dialog.title = tr("Error!")
+			dialog.dialog_text = tr("MetSys restart failed, the singleton still can't be loaded. Make sure the \"MetroidvaniaSystem.gd\" script has no errors.\n\nCommon cause of errors are:\n- Using Godot version older than 4.2.\n- Name conflicts with one of the classes.\n\nThe plugin will be now disabled. Fix the errors and try again.")
 			EditorInterface.get_base_control().add_child(dialog)
 			dialog.popup_centered()
 			EditorInterface.set_plugin_enabled("MetroidvaniaSystem", false)
@@ -63,20 +69,20 @@ func _enter_tree() -> void:
 	get_singleton().editor_plugin = self
 	
 	main = load("uid://crxgu2q73va5y").instantiate()
-	main.translation_changed.connect(inject_translations)
 	add_dock(main)
 	
 	var metsys_tools := PopupMenu.new()
-	metsys_tools.add_item("Print Object ID")
-	metsys_tools.set_item_tooltip(-1, "Runs get_object_id() for the selected Node and prints the result.")
-	metsys_tools.add_item("Copy Object ID to Clipboard")
-	metsys_tools.set_item_tooltip(-1, "Runs get_object_id() for the selected Node and copies the result to clipboard.")
+	metsys_tools.set_translation_domain(&"met.sys")
+	metsys_tools.add_item(tr("Print Object ID"))
+	metsys_tools.set_item_tooltip(-1, tr("Runs get_object_id() for the selected Node and prints the result."))
+	metsys_tools.add_item(tr("Copy Object ID to Clipboard"))
+	metsys_tools.set_item_tooltip(-1, tr("Runs get_object_id() for the selected Node and copies the result to clipboard."))
 	
 	add_tool_submenu_item("MetSys", metsys_tools)
 	metsys_tools.index_pressed.connect(on_tool_option)
 	
-	EditorInterface.get_command_palette().add_command("Print Object ID", "met_sys/print_object_id", on_tool_option.bind(TOOL_PRINT_ID))
-	EditorInterface.get_command_palette().add_command("Copy Object ID to Clipboard", "met_sys/copy_object_id_to_clipboard", on_tool_option.bind(TOOL_COPY_ID))
+	EditorInterface.get_command_palette().add_command(main.tr("Print Object ID"), "met_sys/print_object_id", on_tool_option.bind(TOOL_PRINT_ID))
+	EditorInterface.get_command_palette().add_command(main.tr("Copy Object ID to Clipboard"), "met_sys/copy_object_id_to_clipboard", on_tool_option.bind(TOOL_COPY_ID))
 	
 	get_singleton().settings.theme_changed.connect(func(): prev_theme_state.clear())
 
@@ -84,9 +90,7 @@ func _exit_tree() -> void:
 	if EditorInterface.is_exiting():
 		return
 	
-	var editor_translation := TranslationServer.get_or_add_domain(&"godot.editor")
-	for translation in translation_list:
-		editor_translation.remove_translation(translation)
+	TranslationServer.remove_domain(&"met.sys")
 	
 	remove_dock(main)
 	main.queue_free()
@@ -130,14 +134,6 @@ func _set_window_layout(configuration: ConfigFile) -> void:
 		main.viewer.map_offset = configuration.get_value("MetSys", "viewer_offset")
 		main.viewer.update_map_position()
 
-func inject_translations():
-	var editor_translation := TranslationServer.get_or_add_domain(&"godot.editor")
-	if editor_translation.has_translation(translation_list[0]):
-		return
-	
-	for translation in translation_list:
-		editor_translation.add_translation(translation)
-
 func get_singleton():# -> MetroidvaniaSystem:
 	return get_tree().root.get_node_or_null(^"MetSys")
 
@@ -157,27 +153,20 @@ func on_tool_option(idx: int):
 		TOOL_PRINT_ID, TOOL_COPY_ID:
 			var currrent_scene := EditorInterface.get_edited_scene_root()
 			if not currrent_scene:
-				EditorInterface.get_editor_toaster().push_toast(tr("No scene open to check Node."), EditorToaster.SEVERITY_ERROR)
+				EditorInterface.get_editor_toaster().push_toast(main.tr("No scene open to check Node."), EditorToaster.SEVERITY_ERROR)
 				return
 			
 			var selection := EditorInterface.get_selection().get_selected_nodes()
 			if selection.size() != 1:
-				EditorInterface.get_editor_toaster().push_toast(tr("You need to select a single Node."), EditorToaster.SEVERITY_ERROR)
+				EditorInterface.get_editor_toaster().push_toast(main.tr("You need to select a single Node."), EditorToaster.SEVERITY_ERROR)
 				return
 			
 			var id: String = get_singleton().get_object_id(selection[0])
 			if id.is_empty():
-				EditorInterface.get_editor_toaster().push_toast(tr("Could not determine ID."), EditorToaster.SEVERITY_WARNING)
+				EditorInterface.get_editor_toaster().push_toast(main.tr("Could not determine ID."), EditorToaster.SEVERITY_WARNING)
 			else:
 				if idx == TOOL_PRINT_ID:
-					print(tr("ID of the selected Node is \"%s\".") % id)
+					print(main.tr("ID of the selected Node is \"%s\".") % id)
 				else:
 					DisplayServer.clipboard_set(id)
-					EditorInterface.get_editor_toaster().push_toast(tr("ID \"%s\" copied to clipboard.") % id)
-
-func POT_hack():
-	tr("Error!")
-	tr("MetSys restart failed, the singleton still can't be loaded. Make sure the \"MetroidvaniaSystem.gd\" script has no errors.\n\nCommon cause of errors are:\n- Using Godot version older than 4.4.\n- Name conflicts with one of the classes.\n\nThe plugin will be now disabled. Fix the errors and try again.")
-	tr("Runs get_object_id() for the selected Node and prints the result.")
-	tr("Runs get_object_id() for the selected Node and copies the result to clipboard.")
-	tr("Scene File") # POT generator bug.
+					EditorInterface.get_editor_toaster().push_toast(main.tr("ID \"%s\" copied to clipboard.") % id)

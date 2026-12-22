@@ -18,6 +18,7 @@ func _ready() -> void:
 		
 		var button := CheckButton.new()
 		button.text = extension._name
+		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.button_pressed = extension._key in enabled_extensions
 		extension_container.add_child(button)
 		button.toggled.connect(_extension_toggled.bind(extension))

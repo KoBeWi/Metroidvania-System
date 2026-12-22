@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bygspb8mbbsgw" path="res://addons/MetroidvaniaSystem/Database/Manage/Manage.gd" id="1_dwgkh"]
 [ext_resource type="Script" uid="uid://dr3xoib02wmf1" path="res://addons/MetroidvaniaSystem/Database/Manage/Validation.gd" id="2_0llw0"]
 [ext_resource type="Script" uid="uid://cg855ryii7wmk" path="res://addons/MetroidvaniaSystem/Database/Manage/ExtensionManager.gd" id="3_0llw0"]
+[ext_resource type="Script" uid="uid://btq061fiocch6" path="res://addons/MetroidvaniaSystem/Database/TranslationDomainHack.gd" id="4_1j1ar"]
 
 [node name="Manage" type="MarginContainer" unique_id=2009462458]
 anchors_preset = 15
@@ -139,6 +140,7 @@ layout_mode = 2
 size = Vector2i(483, 175)
 access = 2
 filters = PackedStringArray("*.json;JSON File")
+script = ExtResource("4_1j1ar")
 
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/Button" to="." method="edit_settings_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/Button6" to="." method="refresh_custom_elements"]

@@ -33,6 +33,10 @@ func _ready() -> void:
 		value = -1
 	update_buttons()
 
+func _notification(what: int) -> void:
+	if layer_name and what == NOTIFICATION_TRANSLATION_CHANGED:
+		layer_name.text = get_layer_format(value)
+
 func _on_prev_pressed() -> void:
 	if prev_button.disabled:
 		return

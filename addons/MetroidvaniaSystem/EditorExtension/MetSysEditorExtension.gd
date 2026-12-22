@@ -12,6 +12,7 @@ var preview_plugin: EditorResourcePreviewGenerator
 
 func _enter_tree() -> void:
 	button = Button.new()
+	button.set_translation_domain(&"met.sys")
 	button.text = "Refresh Adjacent Previews"
 	button.pressed.connect(_refresh)
 	button.hide()

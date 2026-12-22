@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2fu7dhm72l7r" path="res://addons/MetroidvaniaSystem/Database/Viewer/CollectibleElement.gd" id="1_1bebr"]
 [ext_resource type="Script" uid="uid://celtpddhdfods" path="res://addons/MetroidvaniaSystem/Database/EditorIconButton.gd" id="2_3d05g"]
+[ext_resource type="Script" uid="uid://btq061fiocch6" path="res://addons/MetroidvaniaSystem/Database/TranslationDomainHack.gd" id="3_55wg5"]
 
 [node name="Collectible" type="PanelContainer" unique_id=2106750799]
 script = ExtResource("1_1bebr")
@@ -37,6 +38,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 base_type = "Texture2D"
+script = ExtResource("3_55wg5")
 
 [node name="SaveTimer" type="Timer" parent="." unique_id=602298494]
 wait_time = 0.5

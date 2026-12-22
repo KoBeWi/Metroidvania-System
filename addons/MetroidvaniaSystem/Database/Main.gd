@@ -20,6 +20,7 @@ func _init() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load("res://addons/MetroidvaniaSystem/plugin.cfg")
 	plugin_version = cfg.get_value("plugin", "version", "??")
+	set_translation_domain(&"met.sys")
 
 func _ready() -> void:
 	if is_part_of_edited_scene():

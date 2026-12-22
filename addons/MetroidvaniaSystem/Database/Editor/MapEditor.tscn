@@ -18,17 +18,16 @@ script/source = "@tool
 extends EditorFileDialog
 
 func _ready() -> void:
+	# TODO: Remove this script once it's fixed in the engine.
+	set_translation_domain(&\"godot.editor\")
+	
 	if is_part_of_edited_scene():
 		return
 	
 	var create_new := $Button
+	create_new.set_translation_domain(&\"met.sys\")
 	create_new.reparent(get_ok_button().get_parent())
 	create_new.get_parent().move_child(create_new, 0)
-
-func _validate_property(property: Dictionary) -> void:
-	# Hack until Godot handles this properly.
-	if property[\"name\"] == \"ok_button_text\" or property[\"name\"] == \"title\":
-		property[\"usage\"] = 0
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xiyo8"]
@@ -398,6 +397,7 @@ size_flags_horizontal = 3
 
 [node name="Map" type="Node2D" parent="MapView" unique_id=1013525378]
 unique_name_in_owner = true
+position = Vector2(-18624, -10368)
 
 [node name="OverlayLayer" type="Control" parent="MapView" unique_id=568938680]
 unique_name_in_owner = true
