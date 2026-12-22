@@ -16,9 +16,6 @@ var cumulative_change: Array[StringName]
 signal presaved
 signal saved
 
-func _has_main_screen() -> bool:
-	return true
-
 func _enable_plugin() -> void:
 	EditorInterface.set_plugin_enabled(EXTENSION_PATH, true)
 
@@ -46,7 +43,7 @@ func _enter_tree() -> void:
 			var dialog := ConfirmationDialog.new()
 			dialog.set_translation_domain(&"met.sys")
 			dialog.title = tr("Error!")
-			dialog.dialog_text = tr("MetSys restart failed, the singleton still can't be loaded. Make sure the \"MetroidvaniaSystem.gd\" script has no errors.\n\nCommon cause of errors are:\n- Using Godot version older than 4.2.\n- Name conflicts with one of the classes.\n\nThe plugin will be now disabled. Fix the errors and try again.")
+			dialog.dialog_text = tr("MetSys restart failed, the singleton still can't be loaded. Make sure the \"MetroidvaniaSystem.gd\" script has no errors.\n\nCommon cause of errors are:\n- Using Godot version older than 4.8.\n- Name conflicts with one of the classes.\n\nThe plugin will be now disabled. Fix the errors and try again.")
 			EditorInterface.get_base_control().add_child(dialog)
 			dialog.popup_centered()
 			EditorInterface.set_plugin_enabled("MetroidvaniaSystem", false)
@@ -69,13 +66,14 @@ func _enter_tree() -> void:
 	get_singleton().editor_plugin = self
 	
 	main = load("uid://crxgu2q73va5y").instantiate()
+	main.visibility_changed.connect(_update_timer)
 	add_dock(main)
 	
 	var metsys_tools := PopupMenu.new()
 	metsys_tools.set_translation_domain(&"met.sys")
-	metsys_tools.add_item(tr("Print Object ID"))
+	metsys_tools.add_item("Print Object ID")
 	metsys_tools.set_item_tooltip(-1, tr("Runs get_object_id() for the selected Node and prints the result."))
-	metsys_tools.add_item(tr("Copy Object ID to Clipboard"))
+	metsys_tools.add_item("Copy Object ID to Clipboard")
 	metsys_tools.set_item_tooltip(-1, tr("Runs get_object_id() for the selected Node and copies the result to clipboard."))
 	
 	add_tool_submenu_item("MetSys", metsys_tools)
@@ -99,9 +97,8 @@ func _exit_tree() -> void:
 	EditorInterface.get_command_palette().remove_command("met_sys/print_object_id")
 	EditorInterface.get_command_palette().remove_command("met_sys/copy_object_id_to_clipboard")
 
-func _make_visible(visible: bool) -> void:
-	main.visible = visible
-	if visible:
+func _update_timer():
+	if main.is_visible_in_tree():
 		theme_scanner.start()
 	else:
 		theme_scanner.stop()

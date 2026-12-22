@@ -503,46 +503,46 @@ msgid ""
 "The plugin will be now disabled. Fix the errors and try again."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:73
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:81
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:74
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:82
 msgid "Print Object ID"
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:74
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:75
 msgid "Runs get_object_id() for the selected Node and prints the result."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:75
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:82
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:76
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:83
 msgid "Copy Object ID to Clipboard"
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:76
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:77
 msgid "Runs get_object_id() for the selected Node and copies the result to clipboard."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:113
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:120
 msgid ""
 "MetSys map has been modified.\n"
 "Do you want to save?"
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:146
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:153
 msgid "No scene open to check Node."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:151
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:158
 msgid "You need to select a single Node."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:156
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:163
 msgid "Could not determine ID."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:159
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:166
 msgid "ID of the selected Node is \"%s\"."
 msgstr ""
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:162
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:169
 msgid "ID \"%s\" copied to clipboard."
 msgstr ""
