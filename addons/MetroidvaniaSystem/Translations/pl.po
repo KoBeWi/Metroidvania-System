@@ -74,8 +74,7 @@ msgid "Scene Assign"
 msgstr "Przypisz scenę"
 
 #: addons/MetroidvaniaSystem/Database/Editor/MapEditor.tscn
-#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:187
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:181
+#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:189
 msgid "Scene File"
 msgstr "Plik sceny"
 
@@ -139,11 +138,11 @@ msgstr "Nieprawidłowy korzeń sceny."
 msgid "File already exists."
 msgstr "Plik już istnieje."
 
-#: addons/MetroidvaniaSystem/Database/LayerSelector.tscn:108
+#: addons/MetroidvaniaSystem/Database/LayerSelector.tscn:112
 msgid "None"
 msgstr "Brak"
 
-#: addons/MetroidvaniaSystem/Database/LayerSelector.tscn:110
+#: addons/MetroidvaniaSystem/Database/LayerSelector.tscn:114
 msgid "Unnamed"
 msgstr "Nienazwana"
 
@@ -151,7 +150,7 @@ msgstr "Nienazwana"
 msgid "Double-click to edit name."
 msgstr "Kliknij podwójnie, by edytować nazwę."
 
-#: addons/MetroidvaniaSystem/Database/Main.gd:26
+#: addons/MetroidvaniaSystem/Database/Main.gd:29
 msgid ""
 "Discards local map data and loads the external one instead.\n"
 "If you made any local changes to the map, they will be lost."
@@ -159,7 +158,7 @@ msgstr ""
 "Odrzuca lokalne dane mapy i wczytuje zamiast tego zewnętrzne.\n"
 "Jeśli masz jakiekolwiek lokalne zmiany w mapie, zostaną utracone."
 
-#: addons/MetroidvaniaSystem/Database/Main.gd:27
+#: addons/MetroidvaniaSystem/Database/Main.gd:30
 msgid ""
 "Saves local map data to the file, overwriting whatever is stored on disk. If "
 "you are using version control (e.g. git), this allows you to manually merge "
@@ -168,7 +167,7 @@ msgstr ""
 "Zapisuje lokalne dane mapy do pliku, nadpisując dane przechowane na dysku. "
 "Jeśli używasz kontroli wersji (np. git), pozwala to ręcznie łączyć zmiany."
 
-#: addons/MetroidvaniaSystem/Database/Main.gd:50
+#: addons/MetroidvaniaSystem/Database/Main.gd:53
 msgid ""
 "Save local map data into a backup file called \"%s.bak\", then reloads map "
 "data. You can use the backup file to manually merge changes."
@@ -177,7 +176,7 @@ msgstr ""
 "przeładowuje dane mapy. Możesz użyć pliku zapasowego do ręcznego połączenia "
 "zmian."
 
-#: addons/MetroidvaniaSystem/Database/Main.gd:82
+#: addons/MetroidvaniaSystem/Database/Main.gd:87
 msgid "Save Copy and Reload"
 msgstr "Zapisz kopię i przeładuj"
 
@@ -212,6 +211,10 @@ msgid "Re-save Map Data"
 msgstr "Zapisz ponownie dane mapy"
 
 #: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
 msgid "General Settings"
 msgstr "Ustawienia ogólne"
 
@@ -222,14 +225,6 @@ msgstr "Odśwież Własne Elementy"
 #: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
 msgid "Reload and Cleanup Map Data"
 msgstr "Przeładuj i oczyść dane mapy"
-
-#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
-msgid "Validate Map Data"
-msgstr "Waliduj dane mapy"
-
-#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
-msgid "Validate Map Theme"
-msgstr "Waliduj motyw mapy"
 
 #: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
 msgid "Export Map Data as JSON"
@@ -244,12 +239,28 @@ msgid "Reset Database Theme"
 msgstr "Resetuj motyw bazy danych"
 
 #: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
+msgid "Validation"
+msgstr "Walidacja"
+
+#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
+msgid "Validate Map Data"
+msgstr "Waliduj dane mapy"
+
+#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
+msgid "Validate Map Theme"
+msgstr "Waliduj motyw mapy"
+
+#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
 msgid "Validation Result"
 msgstr "Wyniki walidacji"
 
 #: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
 msgid "Close"
 msgstr "Zamknij"
+
+#: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
+msgid "Extensions"
+msgstr "Rozszerzenia"
 
 #: addons/MetroidvaniaSystem/Database/Manage/Manage.tscn
 msgid "JSON File"
@@ -496,65 +507,29 @@ msgstr "Skanuj mapy"
 msgid "Display on Map"
 msgstr "Pokaż na mapie"
 
-#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:15
+#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:16
 msgid "Refresh Adjacent Previews"
 msgstr "Odśwież sąsiednie podglądy"
 
-#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:177
+#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:179
 msgid "Pick Scene..."
 msgstr "Wybierz scenę..."
 
-#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:180
+#: addons/MetroidvaniaSystem/EditorExtension/MetSysEditorExtension.gd:182
 msgid "<Invalid>"
 msgstr "<Nieprawidłowy>"
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:80
-msgid "Print Object ID"
-msgstr "Wypisz ID obiektu"
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:82
-msgid "Copy Object ID to Clipboard"
-msgstr "Skopiuj ID obiektu do schowka"
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:125
-msgid ""
-"MetSys map has been modified.\n"
-"Do you want to save?"
-msgstr ""
-"Mapa MetSys została zmodyfikowana.\n"
-"Czy chcesz zapisać zmiany?"
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:158
-msgid "No scene open to check Node."
-msgstr "Brak otwartej sceny, by sprawdzić węzeł."
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:163
-msgid "You need to select a single Node."
-msgstr "Musisz wybrać jeden węzeł."
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:168
-msgid "Could not determine ID."
-msgstr "Nie udało się określić ID."
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:171
-msgid "ID of the selected Node is \"%s\"."
-msgstr "ID wybranego węzła to \"%s\"."
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:174
-msgid "ID \"%s\" copied to clipboard."
-msgstr "ID \"%s\" skopiowane do schowka."
-
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:177
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:45
 msgid "Error!"
 msgstr "Błąd!"
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:178
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:46
 msgid ""
 "MetSys restart failed, the singleton still can't be loaded. Make sure the "
 "\"MetroidvaniaSystem.gd\" script has no errors.\n"
 "\n"
 "Common cause of errors are:\n"
-"- Using Godot version older than 4.4.\n"
+"- Using Godot version older than 4.8.\n"
 "- Name conflicts with one of the classes.\n"
 "\n"
 "The plugin will be now disabled. Fix the errors and try again."
@@ -563,18 +538,56 @@ msgstr ""
 "się, że skrypt \"MetroidvaniaSystem.gd\" nie ma błędów.\n"
 "\n"
 "Typowe powody błędów to:\n"
-"- Używanie wersji Godota starszej niż 4.4\n"
+"- Używanie wersji Godota starszej niż 4.8\n"
 "- Konflikt nazwy z jedną z klas.\n"
 "\n"
 "Wtyczka zostanie teraz wyłączona. Napraw błędy i spróbuj ponownie."
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:179
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:73
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:81
+msgid "Print Object ID"
+msgstr "Wypisz ID obiektu"
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:74
 msgid "Runs get_object_id() for the selected Node and prints the result."
 msgstr "Uruchamia get_object_id() dla wybranego węzła i wypisuje rezultat."
 
-#: addons/MetroidvaniaSystem/MetSysPlugin.gd:180
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:75
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:82
+msgid "Copy Object ID to Clipboard"
+msgstr "Skopiuj ID obiektu do schowka"
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:76
 msgid ""
 "Runs get_object_id() for the selected Node and copies the result to "
 "clipboard."
 msgstr ""
 "Uruchamia get_object_id() dla wybranego węzła i kopiuje rezultat do schowka."
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:113
+msgid ""
+"MetSys map has been modified.\n"
+"Do you want to save?"
+msgstr ""
+"Mapa MetSys została zmodyfikowana.\n"
+"Czy chcesz zapisać zmiany?"
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:146
+msgid "No scene open to check Node."
+msgstr "Brak otwartej sceny, by sprawdzić węzeł."
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:151
+msgid "You need to select a single Node."
+msgstr "Musisz wybrać jeden węzeł."
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:156
+msgid "Could not determine ID."
+msgstr "Nie udało się określić ID."
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:159
+msgid "ID of the selected Node is \"%s\"."
+msgstr "ID wybranego węzła to \"%s\"."
+
+#: addons/MetroidvaniaSystem/MetSysPlugin.gd:162
+msgid "ID \"%s\" copied to clipboard."
+msgstr "ID \"%s\" skopiowane do schowka."

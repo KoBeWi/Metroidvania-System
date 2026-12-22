@@ -16,7 +16,6 @@ bg_color = Color(0, 0, 0, 0.501961)
 offset_top = 480.0
 offset_right = 864.0
 offset_bottom = 480.0
-title = "MetSys"
 dock_icon = ExtResource("6_ps6gy")
 default_slot = 11
 available_layouts = 12
